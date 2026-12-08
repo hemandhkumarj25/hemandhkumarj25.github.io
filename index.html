@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hemandhkumar J Portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio website for a full stack engineer. Visitors browse four projects (a MERN e-commerce app, a React notes app, a MySQL library database and a Java command-line student registry), a stack map showing which layers each project covers, a learning timeline and a certification section. Clean corporate look in white and charcoal with one deep blue accent; similar to a resume site or GitHub showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site, confident and exact, made by an engineer
+   IDEA a control-room panel of the stack: every project wired to the layers it actually built
+   PICTURE the stack map: four project columns lit across Interface, API, Data and Language rows
+   COLOUR corporate: white, ink #111827, light panel #f2f4f7, one sober blue #1a4fd6 for what matters; night #0e1116
+   TYPE Inter Tight 600 display + Inter text
+   LAYOUT name across the top, stack map full width beneath; phone stacks each project column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--panel:light-dark(#f2f4f7,#171b22);--ink:light-dark(#111827,#e8ecf2);--mute:light-dark(#4b5563,#9ca3af);--line:light-dark(#d5dae1,#2a303a);--red:#1a4fd6;--cell:light-dark(#ffffff,#12161c);--on:light-dark(#1f2937,#2a313c);--onink:light-dark(#ffffff,#0e1116)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:#111827;color:#fff;border-bottom:1px solid #2a303a}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav b{font-family:"Inter Tight",sans-serif;font-weight:600;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;padding:10px 4px;display:inline-block}
+nav a:hover,nav a:focus-visible{color:#9db8ff}
+.hero{background:var(--panel)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero h1 span{display:block;font-size:clamp(20px,2.4vw,28px);font-weight:500;color:var(--mute);margin-top:12px;letter-spacing:-.01em}
+.lede{margin:0;font-size:17px;max-width:62ch}
+.cert{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--ink);color:var(--onink);padding:8px 14px 8px 10px;font-weight:500;font-size:15px}
+.cert i{width:12px;height:12px;background:var(--red);border-radius:50%;flex:none}
+.map{display:grid;grid-template-columns:7.5em repeat(4,minmax(0,1fr));border:2px solid var(--ink);background:var(--ink);gap:2px}
+.map .h{background:var(--ink);color:var(--onink);padding:12px 14px;font:600 16px/1.2 "Inter Tight",sans-serif}
+.map .h small{display:block;font:400 13px/1.3 Inter,sans-serif;opacity:.75;margin-top:4px}
+.map .lab{background:var(--panel);padding:14px;font-weight:600;font-size:14px;display:flex;align-items:center}
+.c{background:var(--cell);padding:14px;min-height:92px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;position:relative}
+.c.on{background:var(--on);color:#fff}
+.c.on.key{background:var(--red);color:#fff}
+.c em{font-style:normal;font-size:13px;opacity:.75}
+.c strong{font:600 16px/1.25 "Inter Tight",sans-serif}
+.c.off::after{content:"";position:absolute;inset:50% 14px auto;border-top:1px dashed var(--line)}
+.c .ll{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:14px;font-size:14px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px;background:var(--on)}
+.legend span.r::before{background:var(--red)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:2px;background:var(--line);border-block:1px solid var(--line);margin-top:28px}
+.figs div{background:var(--panel);padding:14px 0 14px 0}
+.figs b{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h2{font-size:clamp(32px,4vw,48px)}
+.sec-h p{margin:0;max-width:52ch;color:var(--mute)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 48px;padding-block:32px;border-top:2px solid var(--ink)}
+.proj h3{font-size:clamp(26px,3vw,34px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 16px;padding:0;list-style:none}
+.meta li{background:var(--panel);padding:4px 10px;font-size:14px;font-weight:500}
+.proj .what{margin:12px 0 0;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:var(--onink);text-decoration:none;font-weight:600;font-size:15px;border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover,.btn:focus-visible{background:var(--red);border-color:var(--red);color:#fff;outline:none}
+.pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:0;padding:0;list-style:none}
+.pts li{background:var(--bg);padding:16px}
+.pts b{display:block;font:600 16px/1.3 "Inter Tight",sans-serif;margin-bottom:4px}
+.pts span{font-size:15px;color:var(--mute)}
+.dark{background:var(--ink);color:var(--onink)}
+.dark .sec-h p{color:inherit;opacity:.75}
+.line{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;position:relative}
+.line::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:2px solid currentColor;opacity:.35}
+.step{position:relative;padding-top:44px;padding-right:16px}
+.step::before{content:"";position:absolute;top:6px;left:0;width:20px;height:20px;background:var(--bg);border:3px solid currentColor;border-radius:50%}
+.step.now::before{background:var(--red);border-color:var(--red)}
+.step time{font-weight:600;font-size:14px;opacity:.75;white-space:nowrap}
+.step h3{font-size:20px;margin:6px 0 6px}
+.step p{margin:0;font-size:15px;opacity:.85}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
+.skills div{background:var(--bg);padding:18px}
+.skills h3{font-size:20px;margin-bottom:10px}
+.skills ul{margin:0;padding:0;list-style:none;font-size:15px}
+.skills li{padding:5px 0;border-top:1px solid var(--line)}
+.contact{background:var(--red);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.contact h2{font-size:clamp(32px,4.4vw,52px)}
+.contact p{margin:14px 0 0;font-size:17px;max-width:56ch}
+.contact .btn{background:#fff;color:#0b0d0e;border-color:#fff}
+.contact .btn:hover,.contact .btn:focus-visible{background:#0b0d0e;color:#fff;border-color:#0b0d0e}
+.contact .links{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.contact .links span{font-size:14px;opacity:.9;overflow-wrap:anywhere}
+footer{background:var(--ink);color:var(--onink);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:20px max(5vw,16px)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:900px){.top,.proj,.contact .wrap{grid-template-columns:minmax(0,1fr)}.line{grid-template-columns:minmax(0,1fr)}.line::before{left:9px;right:auto;top:0;bottom:0;border-top:0;border-left:2px solid currentColor}.step{padding:0 0 22px 40px}.step::before{top:2px}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.map .lab,.map .corner{display:none}.map .h{grid-column:1/-1;order:var(--o)}.map .c{order:var(--o)}.c .ll{display:block}.c.off{display:none}.c{min-height:72px}}
+@media(max-width:600px){.pts,.skills{grid-template-columns:minmax(0,1fr)}nav a{font-size:14px;padding:10px 2px}}
+@media(prefers-reduced-motion:no-preference){.c.on{animation:lit .5s ease-out both;animation-delay:calc(var(--d,0) * 70ms)}@keyframes lit{from{opacity:.15}to{opacity:1}}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><b>Hemandhkumar J</b><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <h1>Hemandhkumar J<span>Full Stack AI Engineer</span></h1>
+    <div>
+      <p class="lede">I build complete applications: React interfaces, Node and Express APIs, and databases that enforce their own rules. Each project below is wired to the layers of the stack it covers.</p>
+      <div class="cert"><i></i>GUVI certified Full Stack AI Engineer</div>
+    </div>
+  </div>
+  <div class="map" id="map" role="img" aria-label="Stack map: which layers of the stack each of four projects uses"></div>
+  <div class="legend"><span class="r">Main layer of the project</span><span>Also built</span></div>
+  <div class="figs">
+    <div><b>4</b><span>public projects</span></div>
+    <div><b>3</b><span>languages: JavaScript, SQL, Java</span></div>
+    <div><b>22</b><span>SQL reports in the library database</span></div>
+    <div><b>9</b><span>React pages in the e-commerce app</span></div>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="projects"><div class="wrap">
+  <div class="sec-h"><h2>Projects</h2><p>Newest first. Every project has a README covering setup, structure and design decisions.</p></div>
+  <div id="plist"></div>
+</div></section>
+
+<section class="band dark" id="journey"><div class="wrap">
+  <div class="sec-h"><h2>From the command line to the full stack</h2><p>One layer at a time, each project building on the one before.</p></div>
+  <div class="line" id="line"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-h"><h2>Skills</h2><p>Each one is used in at least one public repository.</p></div>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div>
+    <h2>Let’s build something together</h2>
+    <p>Open to full stack and AI engineering roles. The source for everything on this page is on GitHub.</p>
+  </div>
+  <div class="links">
+    <a class="btn" href="https://github.com/hemandhkumarj25">View my GitHub</a>
+    <span>github.com/hemandhkumarj25</span>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Hemandhkumar J</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const GH='https://github.com/hemandhkumarj25/';
+const layers=['Interface','API','Data','Language'];
+const P=[
+ {id:'shop',name:'E-Commerce App',short:'MERN store',repo:'ecommerce-app',date:'Nov 2026',
+  cells:[['React + Vite','key'],['Express + JWT','key'],['MongoDB','on'],['JavaScript','on']],
+  tags:['React','Node.js','Express','MongoDB','Mongoose','JWT','Vite'],
+  what:'A full stack shop: customers browse, search and filter products, keep a cart that survives a refresh, check out and track orders. Admins manage the catalogue and move orders through their status.',
+  pts:[['JWT authentication','Protected routes on both sides, with separate customer and admin roles.'],
+       ['REST API','Auth, product, cart and order routes with controller, middleware and central error handling.'],
+       ['Order history that stays true','Each order copies name and price at checkout, so later price changes never rewrite past orders.'],
+       ['Order workflow','Pending, processing, shipped, delivered or cancelled, shown on a timeline in the UI.'],
+       ['State with Context API','Auth and cart contexts, plus a fetch client that attaches the token.'],
+       ['Deployment plan','Documented for MongoDB Atlas, Render and Vercel.']]},
+ {id:'notes',name:'Notes App',short:'React SPA',repo:'notes-app',date:'Nov 2026',
+  cells:[['React 19 + Tailwind','key'],null,['localStorage','on'],['JavaScript','on']],
+  tags:['React 19','Tailwind CSS v4','React Router','useReducer','localStorage'],
+  what:'A notes manager with tags, search, pinning, an archive and a recoverable trash. Everything saves in the browser and the current filters live in the URL.',
+  pts:[['Reducer-driven state','Context API with useReducer and custom hooks for notes and filters.'],
+       ['Tag management','Rename, merge or delete a tag across every note at once.'],
+       ['Shareable filters','Search text and selected tags are stored in the URL and survive a refresh.'],
+       ['Safe deletes','Trash restores notes to where they came from; permanent deletes ask first.'],
+       ['Accessible modals','Esc to close, focus kept inside, labelled icon buttons.'],
+       ['Responsive','One to four card columns; the sidebar becomes a slide-out menu on phones.']]},
+ {id:'lib',name:'Library Management Database',short:'MySQL 8',repo:'Library-Management-Database-System---Project-2',date:'Oct 2026',
+  cells:[null,['Stored procedures','on'],['MySQL 8','key'],['SQL','on']],
+  tags:['MySQL 8','Stored procedures','Triggers','Views','Window functions'],
+  what:'A relational database for books, copies, members, staff and loans. Issuing, returning, renewing and reserving are stored procedures, and the database itself rejects anything that breaks the library’s rules.',
+  pts:[['Normalised to 3NF','Books, authors (many-to-many), categories, publishers and physical copies with barcodes.'],
+       ['Rules in the database','CHECK constraints, triggers and foreign keys hold even if someone bypasses the procedures.'],
+       ['No double issuing','Row locking with SELECT … FOR UPDATE and a unique index on a generated column.'],
+       ['Fines and reservations','Late, lost and damage fines calculated automatically; a reservation queue gets returned copies first.'],
+       ['22 reports and 4 views','Overdue books, popular titles, monthly trends, using RANK(), ROW_NUMBER() and WITH ROLLUP.'],
+       ['Documented','A full project report in PDF and Word alongside the SQL.']]},
+ {id:'stu',name:'Student Management System',short:'Java CLI',repo:'Student-Management-System-CLI-Based---Project-1',date:'Sep 2026',
+  cells:[['Console menu','on'],null,['CSV file','on'],['Java 17','key']],
+  tags:['Java 17','OOP','File I/O','CSV'],
+  what:'A console application to add, view, search, update and delete student records, with a class report that ranks students and finds the topper. Plain Java, no dependencies.',
+  pts:[['Layered design','Separate model, io, service and ui packages, each with one job.'],
+       ['Saved automatically','Records persist to a CSV file after every change.'],
+       ['Robust input','Malformed CSV rows are skipped with a warning instead of crashing.'],
+       ['Custom exceptions','StudentNotFoundException keeps error handling explicit.']]}
+];
+const map=document.getElementById('map');
+let h='<div class="h corner"></div>';
+P.forEach((p,i)=>{h+=`<div class="h" style="--o:${i*10}">${p.name}<small>${p.short} · ${p.date}</small></div>`});
+let d=0;
+layers.forEach((L,r)=>{
+  h+=`<div class="lab">${L}</div>`;
+  P.forEach((p,i)=>{const c=p.cells[r];
+    h+=c?`<div class="c ${c[1]==='key'?'on key':'on'}" style="--o:${i*10+r+1};--d:${d++}"><em class="ll">${L}</em><strong>${c[0]}</strong></div>`:`<div class="c off" style="--o:${i*10+r+1}"></div>`});
+});
+map.innerHTML=h;
+
+document.getElementById('plist').innerHTML=P.map(p=>`
+ <article class="proj" id="${p.id}">
+  <div>
+   <h3>${p.name}</h3>
+   <p class="what">${p.what}</p>
+   <ul class="meta">${p.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
+   <div class="btns"><a class="btn" href="${GH+p.repo}">Source code</a><a class="btn alt" href="${GH+p.repo}#readme">Read the README</a></div>
+  </div>
+  <ul class="pts">${p.pts.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>
+ </article>`).join('');
+
+const J=[
+ ['Sep 2026','Java and OOP','A layered command-line app with file persistence.'],
+ ['Oct 2026','Relational databases','Schema design, procedures, triggers and reporting in MySQL.'],
+ ['Nov 2026','React front ends','A complete single-page app with routing and reducer state.'],
+ ['Nov 2026','Full stack MERN','React, Express and MongoDB joined by a JWT-secured REST API.'],
+ ['2026','GUVI certified','Full Stack AI Engineer certification completed.']
+];
+document.getElementById('line').innerHTML=J.map((j,i)=>`<div class="step${i===J.length-1?' now':''}"><time>${j[0]}</time><h3>${j[1]}</h3><p>${j[2]}</p></div>`).join('');
+
+const S=[
+ ['Front end',['React 19','React Router','Context API and useReducer','Tailwind CSS','HTML and CSS','Vite']],
+ ['Back end',['Node.js','Express','REST API design','JWT authentication','Middleware and error handling']],
+ ['Data',['MongoDB and Mongoose','MySQL 8','Stored procedures and triggers','Views and window functions','Normalisation (3NF)']],
+ ['Languages and tools',['JavaScript','Java 17','SQL','Git and GitHub','npm']]
+];
+document.getElementById('sk').innerHTML=S.map(s=>`<div><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
